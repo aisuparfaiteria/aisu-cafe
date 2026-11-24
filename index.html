@@ -350,6 +350,10 @@ footer .wrap{padding-block:72px calc(28px + env(safe-area-inset-bottom,0px));dis
 .contact-line{display:flex;gap:10px;justify-content:center;align-items:baseline;flex-wrap:wrap;overflow-wrap:anywhere}
 a.tel{color:inherit;text-decoration:none;font-weight:500}
 a.tel:hover{text-decoration:underline;text-underline-offset:3px}
+.social{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:inherit;text-decoration:none;font-weight:500;font-size:var(--t-sm)}
+.social svg{width:20px;height:20px;flex:none}
+.social:hover span{text-decoration:underline;text-underline-offset:3px}
+.mnav-foot .social{justify-self:start;min-height:40px}
 .foot-extra{margin-top:8px;font-size:var(--t-sm)}
 .foot-extra + .foot-extra{margin-top:2px}
 .copy{border:0;background:none;color:inherit;opacity:.7;font-size:var(--t-xs);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
@@ -1000,6 +1004,7 @@ footer .wrap{padding-top:124px}
       <div>
         <h3 data-i18n="foot.contact">Contact</h3>
         <p class="contact-line"><a class="tnum tel" id="copy-phone" href="tel:+261360826688">+261 36 08 266 88</a><button class="copy" type="button" data-copy="copy-phone" data-i18n="copy">Copier</button></p>
+        <p><a class="social" href="https://www.instagram.com/aisuparfaiteria/" target="_blank" rel="noopener" data-i18n-aria="foot.ig" aria-label="Suivez-nous sur Instagram : @aisuparfaiteria"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg><span>@aisuparfaiteria</span></a></p>
       </div>
       <div>
         <h3 data-i18n="foot.hours">Horaires</h3>
@@ -1043,6 +1048,7 @@ footer .wrap{padding-top:124px}
     <a class="btn btn-ring" href="#reserve" data-i18n="nav.book">Réserver</a>
     <button class="btn order-btn" type="button" data-open-cart><span data-i18n="nav.order">Commander</span> <b class="cart-count">0</b></button>
     <a class="tnum tel" href="tel:+261360826688">+261 36 08 266 88</a>
+    <a class="social" href="https://www.instagram.com/aisuparfaiteria/" target="_blank" rel="noopener" data-i18n-aria="foot.ig" aria-label="Suivez-nous sur Instagram : @aisuparfaiteria"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg><span>@aisuparfaiteria</span></a>
   </div>
 </dialog>
 
@@ -1071,7 +1077,7 @@ footer .wrap{padding-top:124px}
 <script src="assets/menu-data.js?v=20261027h"></script>
 <script src="assets/firebase-config.js?v=20261027h"></script>
 <script type="module" src="assets/backend.js?v=20261027h"></script>
-<script src="assets/site.js?v=20261027h"></script>
+<script src="assets/site.js?v=20261123a"></script>
 
 </body>
 </html>
