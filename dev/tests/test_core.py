@@ -33,7 +33,7 @@ async def main():
         db=lambda: site.evaluate("JSON.parse(localStorage.getItem('mockDB')||'{}')")
         # ---- hours, contact, tea and brunch ----
         hrs=await site.inner_text('#hoursBody')
-        check('footer hours: Mon–Sat 7:30 am – 6 pm, Sunday 9 am – 3 pm', hrs.count('7:30 am – 6 pm')==6 and '9 am – 3 pm' in hrs)
+        check('footer hours: closed Monday, Tue–Sat 7:30 am – 6 pm, Sunday 9 am – 3 pm', hrs.count('7:30 am – 6 pm')==5 and '9 am – 3 pm' in hrs and 'Monday\tClosed' in hrs)
         check('phone is the real number and taps to call', await site.get_attribute('#copy-phone','href')=='tel:+261360826688' and '+261 36 08 266 88' in await site.inner_text('#copy-phone'))
         check('placeholder e-mail is gone', 'aisu.example' not in await site.content())
         foot=await site.inner_text('footer')
@@ -47,7 +47,10 @@ async def main():
         times=await site.evaluate("[...document.querySelectorAll('#slots .opt')].map(b=>+b.dataset.slot)")
         check('afternoon tea can be booked on Sunday too', len(times)>0)
         await site.select_option('#r-for','cafe')
-        # ---- booking ----
+        mon=await site.evaluate("(()=>{const i=document.getElementById('r-date');const d=new Date(i.value);d.setDate(d.getDate()+1);return d.toISOString().slice(0,10)})()")
+        await site.evaluate(f"(()=>{{const i=document.getElementById('r-date');i.value='{mon}';i.dispatchEvent(new Event('change'))}})()"); await site.wait_for_timeout(200)
+        check('Monday is closed: no booking times offered', await site.evaluate("document.querySelectorAll('#slots .opt:not([disabled])').length")==0)
+        # ---- booking (the Tuesday after that Sunday) ----
         tomorrow=await site.evaluate("(()=>{const i=document.getElementById('r-date');const d=new Date(i.value);d.setDate(d.getDate()+1);return d.toISOString().slice(0,10)})()")
         await site.evaluate(f"(()=>{{const i=document.getElementById('r-date');i.value='{tomorrow}';i.dispatchEvent(new Event('change'))}})()"); await site.wait_for_timeout(200)
         first=await site.evaluate("document.querySelector('#slots .opt:not([disabled])').dataset.slot")

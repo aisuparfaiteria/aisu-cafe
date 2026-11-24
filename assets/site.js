@@ -12,7 +12,7 @@
       preview:"Aperçu : les horaires, l'adresse et le numéro de téléphone sont provisoires, et les réservations et commandes ne sont pas encore envoyées.",
       dismiss:"Fermer",
       "nav.parfaits":"Parfaits","nav.menu":"La carte","nav.brunch":"Brunch & tea","nav.reserve":"Réservations","nav.visit":"Nous trouver","nav.book":"Réserver","nav.order":"Commander",
-      "st.open":"Ouvert jusqu'à {t}","st.soon":"Ferme bientôt, à {t}","st.today":"Fermé, ouvre aujourd'hui à {t}","st.later":"Fermé, ouvre {d} à {t}",
+      "st.open":"Ouvert jusqu'à {t}","st.soon":"Ferme bientôt, à {t}","st.today":"Fermé, ouvre aujourd'hui à {t}","st.later":"Fermé, ouvre {d} à {t}","st.closedDay":"Fermé",
       today:"aujourd'hui",tomorrow:"demain",Today:"Aujourd'hui",Tomorrow:"Demain",
       "hero.title":"Une parenthèse gourmande entre café, desserts et parfums glacés.",
       "hero.lede":"Chaque parfait est composé minute, pensé par couches, et servi dans une mise en scène délicate inspirée des pâtisseries françaises et des fruits de saison.",
@@ -64,7 +64,7 @@
       preview:"Design preview: hours, address and phone number are placeholders, and bookings and orders aren't sent yet.",
       dismiss:"Dismiss",
       "nav.parfaits":"Parfaits","nav.menu":"Menu","nav.brunch":"Brunch & tea","nav.reserve":"Reservations","nav.visit":"Visit","nav.book":"Book a table","nav.order":"Order",
-      "st.open":"Open now until {t}","st.soon":"Closing soon, at {t}","st.today":"Closed, opens today at {t}","st.later":"Closed, opens {d} at {t}",
+      "st.open":"Open now until {t}","st.soon":"Closing soon, at {t}","st.today":"Closed, opens today at {t}","st.later":"Closed, opens {d} at {t}","st.closedDay":"Closed",
       today:"today",tomorrow:"tomorrow",Today:"Today",Tomorrow:"Tomorrow",
       "hero.title":"A sweet pause between coffee, desserts and frozen flavours.",
       "hero.lede":"Every parfait is built to order, layer by layer, and served with a delicate touch inspired by French pâtisserie and the fruit of the season.",
@@ -116,7 +116,7 @@
       preview:"Santionany: mbola vonjimaika ny ora fisokafana, ny adiresy ary ny laharana finday, ary tsy mbola alefa ny fandrihana sy ny kaomandy.",
       dismiss:"Akatona",
       "nav.parfaits":"Parfaits","nav.menu":"Menio","nav.brunch":"Brunch sy tea","nav.reserve":"Fandrihana","nav.visit":"Toerana","nav.book":"Hamandrika","nav.order":"Kaomandy",
-      "st.open":"Misokatra hatramin'ny {t}","st.soon":"Efa hihidy amin'ny {t}","st.today":"Mihidy, misokatra anio amin'ny {t}","st.later":"Mihidy, misokatra {d} amin'ny {t}",
+      "st.open":"Misokatra hatramin'ny {t}","st.soon":"Efa hihidy amin'ny {t}","st.today":"Mihidy, misokatra anio amin'ny {t}","st.later":"Mihidy, misokatra {d} amin'ny {t}","st.closedDay":"Mihidy",
       today:"anio",tomorrow:"rahampitso",Today:"Anio",Tomorrow:"Rahampitso",
       "hero.title":"Fialan-tsasatra mamy eo anelanelan'ny kafe, tsindrin-tsakafo ary gilasy.",
       "hero.lede":"Amboarina eo no eo ny parfait tsirairay, sosona isaky ny sosona, ary aroso amin'ny fomba malefaka araka ny fanaon'ny mpanao mofomamy frantsay sy ny voankazo isan-taona.",
@@ -233,7 +233,7 @@
     else if(h && now.mins<h[0]) msg=t('st.today',{t:fmt(h[0])});
     else for(let i=1;i<=7;i++){ const d=(now.dow+i)%7; if(HOURS[d]){ msg=t('st.later',{d:i===1?t('tomorrow'):DAYS[lang][d].toLowerCase(),t:fmt(HOURS[d][0])}); break; } }
     $('#status').dataset.open=open; $('#statusText').textContent=msg;
-    $('#hoursBody').innerHTML=[1,2,3,4,5,6,0].map(d=>{ const x=HOURS[d]; return `<tr class="${d===now.dow?'today':''}"><td>${DAYS[lang][d]}</td><td>${x?fmt(x[0])+' – '+fmt(x[1]):'—'}</td></tr>`; }).join('');
+    $('#hoursBody').innerHTML=[1,2,3,4,5,6,0].map(d=>{ const x=HOURS[d]; return `<tr class="${d===now.dow?'today':''}"><td>${DAYS[lang][d]}</td><td>${x?fmt(x[0])+' – '+fmt(x[1]):t('st.closedDay')}</td></tr>`; }).join('');
     const bw = brunchFor(now.dow), weekend = !!bw, brunchOn = weekend && now.mins>=bw[0] && now.mins<bw[1], brunchLater = weekend && now.mins<bw[0];
     const offers = [
       {fig:arBig(85000), t:'of.brunch.t', w:'of.brunch.w', b:'of.brunch.b', state: brunchOn ? ['on','of.on'] : brunchLater ? ['','of.today'] : ['','of.weekend']},

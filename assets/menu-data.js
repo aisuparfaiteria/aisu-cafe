@@ -3,8 +3,9 @@
 (function(){
   const TZ = 'Indian/Antananarivo';
   // opening hours in minutes from midnight, keyed by day (0 = Sunday):
-  // Monday to Saturday 7:30 am – 6 pm, Sunday 9 am – 3 pm (confirmed by the café, October 2026)
-  const HOURS = { 0:[540,900], 1:[450,1080], 2:[450,1080], 3:[450,1080], 4:[450,1080], 5:[450,1080], 6:[450,1080] };
+  // Tuesday to Saturday 7:30 am – 6 pm, Sunday 9 am – 3 pm, closed on Mondays (confirmed by the café, November 2026);
+  // a null day is closed: the hours table shows it as closed and bookings and pickups skip it
+  const HOURS = { 0:[540,900], 1:null, 2:[450,1080], 3:[450,1080], 4:[450,1080], 5:[450,1080], 6:[450,1080] };
   // brunch is Saturday and Sunday from 11:30, until 4 pm or closing time, whichever comes first,
   // so it runs 11:30–16:00 on Saturday and 11:30–15:00 on Sunday; afternoon tea is served every day
   const BRUNCH = [690, 960];
