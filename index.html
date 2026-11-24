@@ -354,6 +354,11 @@ a.tel:hover{text-decoration:underline;text-underline-offset:3px}
 .social svg{width:20px;height:20px;flex:none}
 .social:hover span{text-decoration:underline;text-underline-offset:3px}
 .mnav-foot .social{justify-self:start;min-height:40px}
+.foot-addr{max-width:30ch;margin-inline:auto}
+.foot-dir-h{margin-top:20px;font-weight:600!important;letter-spacing:.04em}
+.foot-dir{list-style:none;margin:10px auto 0;padding:0;max-width:330px;display:grid;gap:9px;text-align:left;counter-reset:dir}
+.foot-dir li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;font-weight:300;font-size:var(--t-sm);line-height:1.45;counter-increment:dir}
+.foot-dir li::before{content:counter(dir);width:22px;height:22px;border-radius:50%;background:var(--paper);color:var(--wine);font-weight:600;font-size:12px;line-height:22px;text-align:center;margin-top:1px}
 .foot-extra{margin-top:8px;font-size:var(--t-sm)}
 .foot-extra + .foot-extra{margin-top:2px}
 .copy{border:0;background:none;color:inherit;opacity:.7;font-size:var(--t-xs);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
@@ -1014,7 +1019,13 @@ footer .wrap{padding-top:124px}
       </div>
       <div>
         <h3 data-i18n="foot.find">Nous trouver</h3>
-        <p data-i18n="foot.addr">Adresse à venir</p>
+        <p class="foot-addr" data-i18n="foot.addr">Résidence VELOJAOFERA, Près Lot II J 172Q, Amboniloha Alarobia, Tana 101</p>
+        <p class="foot-dir-h" data-i18n="foot.dir">Comment venir</p>
+        <ol class="foot-dir">
+          <li data-i18n="foot.dir1">Après l'Ivandry Business Center, prenez la rue Paul Ranaivo vers Alarobia.</li>
+          <li data-i18n="foot.dir2">Tournez à gauche dès que vous voyez un grand portail vert ouvert.</li>
+          <li data-i18n="foot.dir3">AISU est sur votre droite, en face de la British School of Madagascar (Junior).</li>
+        </ol>
       </div>
     </div>
     <div class="foot-lang lang" role="group" aria-label="Language">
@@ -1077,7 +1088,7 @@ footer .wrap{padding-top:124px}
 <script src="assets/menu-data.js?v=20261027h"></script>
 <script src="assets/firebase-config.js?v=20261027h"></script>
 <script type="module" src="assets/backend.js?v=20261027h"></script>
-<script src="assets/site.js?v=20261123a"></script>
+<script src="assets/site.js?v=20261123b"></script>
 
 </body>
 </html>
