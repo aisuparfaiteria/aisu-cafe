@@ -242,6 +242,18 @@ section{padding-block:clamp(72px,9vw,112px)}
 .p-none{justify-self:end;color:var(--muted);opacity:.6}
 @media (max-width:420px){.grp-head,.drink{grid-template-columns:minmax(0,1fr) 64px 64px}}
 
+/* luncheon */
+.lunch-head{padding-bottom:10px;border-bottom:1px solid var(--wine)}
+.lunch-head h3{font-family:var(--f-display);font-weight:700;font-size:1.3rem;letter-spacing:.06em;text-transform:uppercase;line-height:1.1}
+.lunch-item{padding:12px 0;border-bottom:1px dashed var(--line)}
+.li-top{display:flex;gap:12px;align-items:baseline}
+.li-top b{font-weight:500}
+.li-top::after{content:"";order:1;flex:1;min-width:16px;border-bottom:1px dotted var(--line)}
+.li-top span{order:2;font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums lining-nums}
+.lunch-item small{display:block;font-family:var(--f-display);font-style:italic;font-size:.95rem;color:var(--muted);line-height:1.35;margin-top:2px}
+.li-side{display:block;margin-top:5px;font-style:normal;font-size:.6875rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--wine)}
+.lunch-parfi{display:block;width:120px;height:auto;margin:36px auto 0}
+@media (max-width:760px){.lunch-parfi{display:none}}
 /* brunch & tea */
 .brunch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:1.5px solid var(--wine);border-radius:24px;overflow:hidden;background:var(--paper)}
 @media (max-width:860px){.brunch{grid-template-columns:1fr}}
@@ -861,6 +873,37 @@ footer .wrap{padding-top:124px}
     <img class="parfi parfi-sticker parfi-stand" src="img/parfi/parfi-walk-sticker.webp" alt="" aria-hidden="true" width="194" height="320">
   </section>
 
+  <section id="luncheon">
+    <div class="wrap">
+      <div class="title">
+        <span class="eyebrow" data-i18n="lunch.eyebrow">Salades &amp; assiettes salées</span>
+        <h2>Luncheon</h2>
+        <span class="rule-heart"><svg class="heart"><use href="#heart"/></svg></span>
+        <p data-i18n="lunch.sub">Prix en ariary.</p>
+      </div>
+      <div class="carte-cols lunch-cols">
+        <div class="grp">
+          <div class="lunch-head"><h3 data-i18n="lunch.salads">Nos salades</h3></div>
+          <div class="lunch-item"><div class="li-top"><b>Salade Caprese</b><span data-price="10000"></span></div><small>tomate, mozzarella, pesto, réduction balsamique</small></div>
+          <div class="lunch-item"><div class="li-top"><b>Potato Salad</b><span data-price="13000"></span></div><small>pommes de terre, maïs doux, œufs durs, oignons sautés</small></div>
+          <div class="lunch-item"><div class="li-top"><b>Salade Vietnamienne</b><span data-price="15000"></span></div><small>vermicelles de riz, poulet grillé, carotte, papaye, pistache, concombre, menthe</small></div>
+          <img class="lunch-parfi" src="img/parfi/parfi-thumbsup.webp" alt="" aria-hidden="true" width="149" height="260" loading="lazy">
+        </div>
+        <div class="grp">
+          <div class="lunch-head"><h3 data-i18n="lunch.plates">Assiettes salées</h3></div>
+          <div class="lunch-item"><div class="li-top"><b>Beef Wellington</b><span data-price="25000"></span></div><small>filet de bœuf tendre, enrobé d'une duxelles de champignons et enveloppé dans une pâte feuilletée dorée et croustillante</small><em class="li-side">servi avec une salade vinaigrette</em></div>
+          <div class="lunch-item"><div class="li-top"><b>Club Sandwich</b><span data-price="15000"></span></div><small>jambon, fromage</small><em class="li-side">avec frites ou salade</em></div>
+          <div class="lunch-item"><div class="li-top"><b>Sandwich Philly Cheesesteak</b><span data-price="20000"></span></div><small>bœuf grillé émincé, oignons caramélisés et fromage fondant, dans une baguette toastée</small><em class="li-side">avec frites ou salade</em></div>
+          <div class="lunch-item"><div class="li-top"><b>Avocado Toast</b><span data-price="20000"></span></div><small>toast à l'avocat, champignons</small><em class="li-side">avec pommes sautées ou salade</em></div>
+          <div class="lunch-item"><div class="li-top"><b>Plateau Omelette Garni</b><span data-price="25000"></span></div><small>jambon, pommes sautées, 2 saucisses</small><em class="li-side">avec croissant toasté ou pain brioché</em></div>
+          <div class="lunch-item"><div class="li-top"><b>Croissant toasté</b><span data-price="12000"></span></div><small>accompagné de 2 œufs au plat</small></div>
+          <div class="lunch-item"><div class="li-top"><b>Œufs Bennie</b><span data-price="20000"></span></div><small>deux œufs pochés sur brioche toastée, garnis de jambon et nappés de sauce hollandaise onctueuse</small></div>
+          <div class="lunch-item"><div class="li-top"><b>Plateau Full Grand</b><span data-price="30000"></span></div><small>œuf brouillé, bacon, hash brown, avocat, houmous de betterave, pois chiches</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <div class="checks" aria-hidden="true" data-checks></div>
 
   <section id="brunch">
@@ -1046,6 +1089,7 @@ footer .wrap{padding-top:124px}
     <a href="#parfaits"><svg aria-hidden="true"><use href="#heart-f"/></svg><span data-i18n="nav.parfaits">Parfaits</span></a>
     <a href="#offers"><svg aria-hidden="true"><use href="#heart-f"/></svg><span data-i18n="offers.title">À ne pas manquer</span></a>
     <a href="#carte"><svg aria-hidden="true"><use href="#heart-f"/></svg><span data-i18n="nav.menu">La carte</span></a>
+    <a href="#luncheon"><svg aria-hidden="true"><use href="#heart-f"/></svg><span data-i18n="nav.lunch">Luncheon</span></a>
     <a href="#brunch"><svg aria-hidden="true"><use href="#heart-f"/></svg><span data-i18n="nav.brunch">Brunch &amp; tea</span></a>
     <a href="#reserve"><svg aria-hidden="true"><use href="#heart-f"/></svg><span data-i18n="nav.reserve">Réservations</span></a>
     <a href="#visit"><svg aria-hidden="true"><use href="#heart-f"/></svg><span data-i18n="nav.visit">Nous trouver</span></a>
@@ -1088,7 +1132,7 @@ footer .wrap{padding-top:124px}
 <script src="assets/menu-data.js?v=20261123b"></script>
 <script src="assets/firebase-config.js?v=20261027h"></script>
 <script type="module" src="assets/backend.js?v=20261027h"></script>
-<script src="assets/site.js?v=20261123c"></script>
+<script src="assets/site.js?v=20261128a"></script>
 
 </body>
 </html>
