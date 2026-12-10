@@ -252,8 +252,10 @@ section{padding-block:clamp(72px,9vw,112px)}
 .li-top span{order:2;font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums lining-nums}
 .lunch-item small{display:block;font-family:var(--f-display);font-style:italic;font-size:.95rem;color:var(--muted);line-height:1.35;margin-top:2px}
 .li-side{display:block;margin-top:5px;font-style:normal;font-size:.6875rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--wine)}
-.lunch-parfi{display:block;width:120px;height:auto;margin:36px auto 0}
-@media (max-width:760px){.lunch-parfi{display:none}}
+.lunch-head2{margin-top:30px}
+.li-halal{display:inline-block;margin-left:6px;padding:1px 7px;border:1px solid var(--gold);border-radius:999px;font-family:var(--f-body,inherit);font-size:.625rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#7A5A12;vertical-align:2px;white-space:nowrap}
+.lunch-note{margin:22px 0 0;text-align:center;font-size:.875rem;color:var(--muted)}
+.lunch-note .li-halal{margin:0 6px 0 0}
 /* brunch & tea */
 .brunch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:1.5px solid var(--wine);border-radius:24px;overflow:hidden;background:var(--paper)}
 @media (max-width:860px){.brunch{grid-template-columns:1fr}}
@@ -884,23 +886,27 @@ footer .wrap{padding-top:124px}
       <div class="carte-cols lunch-cols">
         <div class="grp">
           <div class="lunch-head"><h3 data-i18n="lunch.salads">Nos salades</h3></div>
-          <div class="lunch-item"><div class="li-top"><b>Salade Caprese</b><span data-price="10000"></span></div><small>tomate, mozzarella, pesto, réduction balsamique</small></div>
-          <div class="lunch-item"><div class="li-top"><b>Potato Salad</b><span data-price="13000"></span></div><small>pommes de terre, maïs doux, œufs durs, oignons sautés</small></div>
-          <div class="lunch-item"><div class="li-top"><b>Salade Vietnamienne</b><span data-price="15000"></span></div><small>vermicelles de riz, poulet grillé, carotte, papaye, pistache, concombre, menthe</small></div>
-          <img class="lunch-parfi" src="img/parfi/parfi-thumbsup.webp" alt="" aria-hidden="true" width="149" height="260" loading="lazy">
+          <div class="lunch-item"><div class="li-top"><b>Salade Caprese</b><span data-price="13000"></span></div><small>tomate, mozzarella, pesto, réduction balsamique</small></div>
+          <div class="lunch-item"><div class="li-top"><b>Potato Salad</b><span data-price="13000"></span></div><small>pommes de terre, maïs doux, œufs durs, oignons</small></div>
+          <div class="lunch-item"><div class="li-top"><b>Salade Vietnamienne <span class="li-halal">Halal</span></b><span data-price="18000"></span></div><small>vermicelles de riz, poulet grillé, carotte, papaye, pistache, concombre, menthe</small></div>
+          <div class="lunch-item"><div class="li-top"><b>Salade Houmous Pois Chiche</b><span data-price="15000"></span></div><small>houmous, pois chiches</small></div>
+          <div class="lunch-head lunch-head2"><h3 data-i18n="lunch.sandwichs">Sandwichs</h3></div>
+          <div class="lunch-item"><div class="li-top"><b>Club Sandwich</b><span data-price="18000"></span></div><small>jambon, fromage</small><em class="li-side">avec frites ou salade</em></div>
+          <div class="lunch-item"><div class="li-top"><b>Croque Monsieur</b><span class="li-tbd">[prix]</span></div><small>pain de mie toasté, jambon, béchamel et emmental gratiné</small><em class="li-side">avec salade</em></div>
+          <div class="lunch-item"><div class="li-top"><b>Sandwich Philly Cheesesteak <span class="li-halal">Halal</span></b><span data-price="20000"></span></div><small>bœuf grillé émincé, oignons caramélisés et fromage fondant, dans une baguette toastée</small><em class="li-side">avec frites ou salade</em></div>
         </div>
         <div class="grp">
           <div class="lunch-head"><h3 data-i18n="lunch.plates">Assiettes salées</h3></div>
-          <div class="lunch-item"><div class="li-top"><b>Beef Wellington</b><span data-price="25000"></span></div><small>filet de bœuf tendre, enrobé d'une duxelles de champignons et enveloppé dans une pâte feuilletée dorée et croustillante</small><em class="li-side">servi avec une salade vinaigrette</em></div>
-          <div class="lunch-item"><div class="li-top"><b>Club Sandwich</b><span data-price="15000"></span></div><small>jambon, fromage</small><em class="li-side">avec frites ou salade</em></div>
-          <div class="lunch-item"><div class="li-top"><b>Sandwich Philly Cheesesteak</b><span data-price="20000"></span></div><small>bœuf grillé émincé, oignons caramélisés et fromage fondant, dans une baguette toastée</small><em class="li-side">avec frites ou salade</em></div>
-          <div class="lunch-item"><div class="li-top"><b>Avocado Toast</b><span data-price="20000"></span></div><small>toast à l'avocat, champignons</small><em class="li-side">avec pommes sautées ou salade</em></div>
+          <div class="lunch-item"><div class="li-top"><b>Beef Wellington <span class="li-halal">Halal</span></b><span data-price="30000"></span></div><small>filet de bœuf tendre, enrobé d'une duxelles de champignons et enveloppé dans une pâte feuilletée dorée et croustillante</small><em class="li-side">servi avec une salade vinaigrette</em></div>
+          <div class="lunch-item"><div class="li-top"><b>Chicken Waffle <span class="li-halal">Halal</span></b><span data-price="35000"></span></div><small>poulet croustillant, gaufre salée, frites</small></div>
+          <div class="lunch-item"><div class="li-top"><b>Avocado Toast</b><span data-price="20000"></span></div><small>toast à l'avocat, champignons, sauce hollandaise</small><em class="li-side">avec pommes sautées ou salade</em></div>
           <div class="lunch-item"><div class="li-top"><b>Omelette Complète</b><span data-price="25000"></span></div><small>jambon, pommes sautées, poivrons, 2 saucisses</small><em class="li-side">avec croissant toasté ou pain brioché</em></div>
-          <div class="lunch-item"><div class="li-top"><b>Croissant toasté</b><span data-price="12000"></span></div><small>accompagné de 2 œufs au plat</small></div>
+          <div class="lunch-item"><div class="li-top"><b>Croissant toasté</b><span data-price="15000"></span></div><small>accompagné de 2 œufs au plat</small></div>
           <div class="lunch-item"><div class="li-top"><b>Œufs Bennie</b><span data-price="20000"></span></div><small>deux œufs pochés sur brioche toastée, garnis de jambon et nappés de sauce hollandaise onctueuse</small></div>
-          <div class="lunch-item"><div class="li-top"><b>Plateau Full Grand</b><span data-price="30000"></span></div><small>œuf brouillé, bacon, hash brown, avocat, houmous de betterave</small><em class="li-side">avec croissant toasté ou pain brioché</em></div>
+          <div class="lunch-item"><div class="li-top"><b>Plateau Full Grand</b><span data-price="30000"></span></div><small>œuf brouillé, bacon, 2 saucisses, hash brown, avocat, houmous de betterave</small><em class="li-side">avec croissant toasté ou pain brioché</em></div>
         </div>
       </div>
+      <p class="lunch-note"><span class="li-halal">Halal</span> <span data-i18n="lunch.halal">Poulet et bœuf halal.</span></p>
     </div>
   </section>
 
@@ -1132,7 +1138,7 @@ footer .wrap{padding-top:124px}
 <script src="assets/menu-data.js?v=20261123b"></script>
 <script src="assets/firebase-config.js?v=20261027h"></script>
 <script type="module" src="assets/backend.js?v=20261027h"></script>
-<script src="assets/site.js?v=20261128a"></script>
+<script src="assets/site.js?v=20261210a"></script>
 
 </body>
 </html>
