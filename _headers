@@ -1,11 +1,12 @@
 # Cloudflare Pages response headers for every file on the site.
 
 # ---- security, for every page ----
-# Content-Security-Policy: scripts only from this site and Google's Firebase/reCAPTCHA hosts, no inline
+# Content-Security-Policy: scripts only from this site, Google's Firebase/reCAPTCHA hosts and Cloudflare Web
+# Analytics (the visitor counter Cloudflare adds to the page), no inline
 # scripts, no plugins, no other site may frame the pages, forms only post here, and network requests only
-# to Firebase, Google (reCAPTCHA / App Check) and ntfy.sh (staff phone alerts).
+# to Firebase, Google (reCAPTCHA / App Check), ntfy.sh (staff phone alerts) and Cloudflare Web Analytics.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://www.gstatic.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.googleapis.com https://*.firebaseapp.com https://www.google.com https://www.recaptcha.net https://ntfy.sh; frame-src https://*.firebaseapp.com https://www.google.com https://www.recaptcha.net; worker-src 'self'; manifest-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://www.gstatic.com https://www.google.com https://www.recaptcha.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.googleapis.com https://*.firebaseapp.com https://www.google.com https://www.recaptcha.net https://ntfy.sh https://cloudflareinsights.com; frame-src https://*.firebaseapp.com https://www.google.com https://www.recaptcha.net; worker-src 'self'; manifest-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
